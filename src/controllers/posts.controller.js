@@ -1,23 +1,30 @@
 // src/controllers/posts.controller.js
 
+// GET all posts
 const getAllPosts = async (req, res) => {
   res.status(200).json({
-    message: "Fetching all posts"
+    success: true,
+    message: "All posts fetched successfully"
   });
 };
 
+// CREATE a new post
 const createPost = async (req, res) => {
   res.status(201).json({
+    success: true,
     message: "Post created successfully"
   });
 };
 
-// NEW CONTROLLER
+// GET a single post by ID
 const getPostById = async (req, res) => {
   const postId = req.params.postId;
 
   res.status(200).json({
-    message: "Fetching data for post with ID: " + postId
+    success: true,
+    data: {
+      postId: postId
+    }
   });
 };
 
@@ -26,4 +33,3 @@ module.exports = {
   createPost,
   getPostById
 };
-
