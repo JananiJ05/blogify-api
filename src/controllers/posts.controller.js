@@ -1,31 +1,60 @@
-// src/controllers/posts.controller.js
-
 // GET all posts
 const getAllPosts = async (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "All posts fetched successfully"
-  });
+  try {
+    res.status(200).json({
+      success: true,
+      data: {
+        message: "All posts fetched successfully"
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      data: {
+        message: "Internal Server Error"
+      }
+    });
+  }
 };
 
-// CREATE a new post
+// CREATE post
 const createPost = async (req, res) => {
-  res.status(201).json({
-    success: true,
-    message: "Post created successfully"
-  });
+  try {
+    res.status(201).json({
+      success: true,
+      data: {
+        message: "Post created successfully"
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      data: {
+        message: "Internal Server Error"
+      }
+    });
+  }
 };
 
-// GET a single post by ID
+// GET single post by ID
 const getPostById = async (req, res) => {
-  const postId = req.params.postId;
+  try {
+    const postId = req.params.postId;
 
-  res.status(200).json({
-    success: true,
-    data: {
-      postId: postId
-    }
-  });
+    res.status(200).json({
+      success: true,
+      data: {
+        postId: postId
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      data: {
+        message: "Internal Server Error"
+      }
+    });
+  }
 };
 
 module.exports = {
